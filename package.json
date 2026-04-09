@@ -1,0 +1,23 @@
+{
+  "name": "tiffin-service",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full tiffin ordering system",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web & npm run dev -w apps/api",
+    "build": "npm run build -w packages/contracts && npm run build -w apps/api && npm run build -w apps/web",
+    "test": "npm run test -w apps/api && npm run test -w apps/web"
+  },
+  "keywords": [
+    "react",
+    "node",
+    "supabase",
+    "razorpay"
+  ],
+  "author": "",
+  "license": "ISC"
+}
