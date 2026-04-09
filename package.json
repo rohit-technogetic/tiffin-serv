@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "npm run dev -w apps/web & npm run dev -w apps/api",
     "build": "npm run build -w packages/contracts && npm run build -w apps/api && npm run build -w apps/web",
-    "test": "npm run test -w apps/api && npm run test -w apps/web"
+    "test": "npm run test -w apps/api && npm run test -w apps/web",
+    "supabase:setup": "node scripts/setup-supabase.mjs"
   },
   "keywords": [
     "react",
@@ -19,5 +20,8 @@
     "razorpay"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
 }

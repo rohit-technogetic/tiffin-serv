@@ -119,21 +119,25 @@ Required Web env keys:
 - `VITE_SUPABASE_ANON_KEY`
 - `VITE_API_BASE_URL`
 
-### 3) Apply Supabase migrations
+### 3) Apply migrations + seed data automatically
+
+Set `SUPABASE_DB_URL` and run:
+
+```bash
+npm run supabase:setup
+```
+
+This command:
+- applies all SQL files in `supabase/migrations` in sorted order
+- seeds default plans and starter pricing
+
+### 4) Manual alternative (optional)
 
 Apply SQL files from:
 
 - `supabase/migrations/20260409163000_init_tiffin_schema.sql`
 - `supabase/migrations/20260409170000_payment_idempotency_hardening.sql`
 - `supabase/migrations/20260409173000_order_idempotency_and_concurrency.sql`
-
-### 4) Seed plan data
-
-Insert base plans and active pricing for:
-- starter
-- regular
-- family
-- one_time
 
 ### 5) Run app
 
@@ -186,7 +190,14 @@ Use this sequence for production rollout.
 
 ### Step 2: Database and Auth
 
-1. Run all migrations in order on production Supabase.
+1. Set `SUPABASE_DB_URL` in your CI/CD secret manager.
+2. Run:
+
+```bash
+npm run supabase:setup
+```
+
+3. If your platform does not allow DB direct access from build, run migrations manually via SQL editor.
 2. Enable phone OTP provider in Supabase Auth.
 3. Configure SMS provider credentials for OTP delivery.
 4. Seed plans and initial pricing rows.
@@ -260,12 +271,10 @@ From repo root:
 - `npm run dev` - run web + api in development
 - `npm run test` - run all tests
 - `npm run build` - build contracts, api, and web
+- `npm run supabase:setup` - auto apply migrations and seed defaults
 
 ## Notes
 
 - Keep `SUPABASE_SERVICE_ROLE_KEY` secret and server-only.
 - Never expose Razorpay secret keys in frontend.
 - Always apply schema migrations before deploying new API versions.
-# tiffin-dashboard
-# tiffin-serv
-# tiffin-serv
